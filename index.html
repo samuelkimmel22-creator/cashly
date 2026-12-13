@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Cashly — Money Made Simple</title>
+<style>
+:root {
+  --bg:#f7f8fa; --card:#fff; --text:#17191c;
+  --muted:#858a92; --line:#eceef1; --soft:#f1f2f4;
+  --dark:#17191c; --green:#16865b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;background:white;border-right:1px solid var(--line);
+  padding:27px 18px;position:fixed;inset:0 auto 0 0;
+  display:flex;flex-direction:column;z-index:5;
+}
+.logo {font-size:27px;font-weight:850;letter-spacing:-1.5px;padding:0 12px 35px}
+.logo span {background:#17191c;color:white;padding:5px 9px;border-radius:10px;margin-right:8px}
+.nav-label {font-size:10px;color:#a0a4aa;font-weight:750;letter-spacing:1.5px;padding:10px 12px}
+.nav {display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#777d85;border:0;background:transparent;text-align:left;width:100%;margin:2px 0;font-weight:600}
+.nav:hover,.nav.active {background:#f0f1f3;color:#17191c}
+.nav .ico {width:20px;text-align:center;font-size:17px}
+.sidebar-bottom {margin-top:auto;padding:12px}
+.main {margin-left:245px;width:calc(100% - 245px);padding:28px 38px 55px;max-width:1600px}
+.topbar {display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.hello h1 {font-size:25px;margin:0 0 6px;letter-spacing:-.8px}
+.hello p {margin:0;color:var(--muted);font-size:13px}
+.top-actions {display:flex;gap:10px;align-items:center}
+.avatar {width:39px;height:39px;border-radius:50%;background:#e8e9eb;display:grid;place-items:center;font-weight:800}
+.btn {background:var(--dark);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:650}
+.btn:hover {opacity:.85}
+.btn.light {background:#f0f1f3;color:#222}
+.grid {display:grid;gap:17px}
+.stats {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px}
+.card {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
+.stat-top {display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}
+.stat-icon {background:#f1f2f4;padding:8px;border-radius:9px}
+.stat-number {font-size:25px;font-weight:800;letter-spacing:-1px;margin:16px 0 7px}
+.stat-note {font-size:11px;color:var(--muted)}
+.green {color:var(--green)}
+.section-grid {grid-template-columns:1.65fr 1fr;margin-bottom:18px}
+.card-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.card-heading h3 {margin:0;font-size:15px}
+.card-heading small {color:var(--muted);font-size:11px}
+.chart {width:100%;height:190px;display:block;overflow:visible}
+.chart text {font-size:10px;fill:#969ba2}
+.legend {display:flex;gap:16px;font-size:11px;color:#777;margin-top:12px}
+.dot {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.donut-wrap {display:flex;align-items:center;justify-content:center;padding:7px}
+.donut {width:155px;height:155px;border-radius:50%;background:conic-gradient(#202328 0 37%,#777d85 37% 63%,#b8bdc3 63% 82%,#e5e7ea 82% 100%);display:grid;place-items:center}
+.donut-hole {width:105px;height:105px;background:white;border-radius:50%;display:grid;place-content:center;text-align:center}
+.donut-hole strong {font-size:22px}
+.donut-hole small {color:var(--muted);font-size:10px}
+.category-list {display:grid;gap:12px;margin-top:10px}
+.category {display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.category-name {display:flex;align-items:center;gap:8px}
+.bar {height:6px;background:#eff0f2;border-radius:9px;margin-top:7px;overflow:hidden}
+.bar span {display:block;height:100%;background:#272a2e;border-radius:9px}
+.bottom-grid {grid-template-columns:1.5fr 1fr}
+table {width:100%;border-collapse:collapse;font-size:12px}
+th {text-align:left;color:#9a9da3;font-size:10px;font-weight:650;padding:10px 5px;border-bottom:1px solid var(--line)}
+td {padding:14px 5px;border-bottom:1px solid #f1f2f4}
+.amount {font-weight:750;text-align:right}
+.tag {background:#f0f1f3;padding:5px 8px;border-radius:20px;font-size:10px}
+.goal {margin:17px 0}
+.goal-row {display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}
+.goal-row small {color:var(--muted)}
+.progress {height:8px;background:#eff0f2;border-radius:20px;overflow:hidden}
+.progress span {display:block;height:100%;background:#24272b;border-radius:20px}
+.bill {display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.bill strong {display:block;margin-bottom:4px}
+.bill small {color:var(--muted)}
+.tip {background:#f1f2f4;border-radius:10px;padding:15px;margin-top:15px;font-size:12px;line-height:1.6}
+.tip strong {display:block;margin-bottom:5px}
+.page {display:none}
+.page.active {display:block}
+.page-title {font-size:25px;margin:0 0 7px}
+.page-sub {color:var(--muted);font-size:13px;margin:0 0 23px}
+.form-row {display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select {padding:12px;border:1px solid var(--line);border-radius:9px;background:white;min-width:0;flex:1}
+.mobile-nav {display:none}
+.empty {color:var(--muted);text-align:center;padding:30px 10px;font-size:13px}
+@media(max-width:1050px) {
+ .stats {grid-template-columns:repeat(2,1fr)}
+ .section-grid,.bottom-grid {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+ .sidebar {display:none}
+ .main {margin:0;width:100%;padding:22px 15px 100px}
+ .topbar {margin-bottom:22px}
+ .hello h1 {font-size:21px}
+ .top-actions .btn {padding:10px;font-size:11px}
+ .stats {gap:10px}
+ .card {padding:15px}
+ .stat-number {font-size:21px}
+ .mobile-nav {display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);justify-content:space-around;padding:10px 2px max(10px,env(safe-area-inset-bottom));z-index:10}
+ .mobile-nav button {border:0;background:transparent;color:#858a92;font-size:10px;display:grid;gap:4px;justify-items:center}
+ .mobile-nav button.active {color:#17191c;font-weight:800}
+ .mobile-nav span {font-size:19px}
+ table {font-size:10px}
+ th {font-size:9px}
+ td {padding:12px 3px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo"><span>C</span>cashly</div>
+ <div class="nav-label">MENU</div>
+ <button class="nav active" onclick="showPage('dashboard',this)">◫ Dashboard</button>
+ <button class="nav" onclick="showPage('transactions',this)">↔ Transactions</button>
+ <button class="nav" onclick="showPage('budget',this)">▤ Monthly budget</button>
+ <button class="nav" onclick="showPage('savings',this)">◎ Savings goals</button>
+ <button class="nav" onclick="showPage('bills',this)">▣ Bill reminders</button>
+ <div class="nav-label">MORE</div>
+ <button class="nav" onclick="showPage('reports',this)">▥ Reports & charts</button>
+ <button class="nav" onclick="showPage('tips',this)">✧ Financial tips</button>
+ <button class="nav" onclick="showPage('settings',this)">⚙ Settings</button>
+ <div class="sidebar-bottom"><small style="color:#999">CASHLY · MONEY MADE SIMPLE</small></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div class="hello"><h1 id="welcome">Good evening 👋</h1><p>Here's what's happening with your money.</p></div>
+ <div class="top-actions"><button class="btn" onclick="addTransaction()">+ Add transaction</button><div class="avatar">C</div></div>
+</header>
+
+<section id="dashboard" class="page active">
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Total balance <span class="stat-icon">◈</span></div><div class="stat-number" id="balance">$4,250.00</div><div class="stat-note">Income minus expenses</div></div>
+  <div class="card"><div class="stat-top">Monthly income <span class="stat-icon">↗</span></div><div class="stat-number" id="income">$5,000.00</div><div class="stat-note green">Money coming in</div></div>
+  <div class="card"><div class="stat-top">Monthly expenses <span class="stat-icon">↘</span></div><div class="stat-number" id="expenses">$750.00</div><div class="stat-note">Money going out</div></div>
+  <div class="card"><div class="stat-top">Savings <span class="stat-icon">◎</span></div><div class="stat-number" id="saved">$1,700.00</div><div class="stat-note">Across your goals</div></div>
+ </div>
+ <div class="grid section-grid">
+  <div class="card">
+   <div class="card-heading"><h3>Income vs expenses</h3><small>Last 6 months</small></div>
+   <svg class="chart" viewBox="0 0 550 205" preserveAspectRatio="none">
+    <g stroke="#eceef1" stroke-width="1"><path d="M35 20H540 M35 65H540 M35 110H540 M35 155H540"/></g>
+    <g fill="#202328">
+     <rect x="65" y="72" width="19" height="83" rx="3"/><rect x="145" y="55" width="19" height="100" rx="3"/><rect x="225" y="64" width="19" height="91" rx="3"/><rect x="305" y="40" width="19" height="115" rx="3"/><rect x="385" y="30" width="19" height="125" rx="3"/><rect x="465" y="20" width="19" height="135" rx="3"/>
+    </g>
+    <g fill="#b9bec5">
+     <rect x="87" y="105" width="19" height="50" rx="3"/><rect x="167" y="95" width="19" height="60" rx="3"/><rect x="247" y="112" width="19" height="43" rx="3"/><rect x="327" y="90" width="19" height="65" rx="3"/><rect x="407" y="80" width="19" height="75" rx="3"/><rect x="487" y="91" width="19" height="64" rx="3"/>
+    </g>
+    <g><text x="72" y="180">Jan</text><text x="152" y="180">Feb</text><text x="232" y="180">Mar</text><text x="312" y="180">Apr</text><text x="392" y="180">May</text><text x="472" y="180">Jun</text></g>
+   </svg>
+   <div class="legend"><span><i class="dot" style="background:#202328"></i>Income</span><span><i class="dot" style="background:#b9bec5"></i>Expenses</span></div>
+  </div>
+  <div class="card">
+   <div class="card-heading"><h3>Spending breakdown</h3><small>This month</small></div>
+   <div class="donut-wrap"><div class="donut"><div class="donut-hole"><strong id="donut-total">$750</strong><small>Total spent</small></div></div></div>
+   <div class="category-list">
+    <div class="category"><span class="category-name"><i class="dot" style="background:#202328"></i>Food</span><strong>$280</strong></div>
+    <div class="category"><span class="category-name"><i class="dot" style="background:#777d85"></i>Bills</span><strong>$200</strong></div>
+    <div class="category"><span class="category-name"><i class="dot" style="background:#b8bdc3"></i>Shopping</span><strong>$150</strong></div>
+    <div class="category"><span class="category-name"><i class="dot" style="background:#e5e7ea"></i>Other</span><strong>$120</strong></div>
+   </div>
+  </div>
+ </div>
+ <div class="grid bottom-grid">
+  <div class="card">
+   <div class="card-heading"><h3>Recent transactions</h3><button class="btn light" onclick="showPage('transactions')">View all</button></div>
+   <table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th style="text-align:right">AMOUNT</th></tr></thead><tbody id="recent">
+   <tr><td>Grocery shopping</td><td><span class="tag">Food</span></td><td class="amount">-$85.00</td></tr>
+   <tr><td>Monthly paycheck</td><td><span class="tag">Income</span></td><td class="amount green">+$2,500.00</td></tr>
+   <tr><td>Internet bill</td><td><span class="tag">Bills</span></td><td class="amount">-$60.00</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card">
+   <div class="card-heading"><h3>Savings goals</h3><small>Progress</small></div>
+   <div class="goal"><div class="goal-row"><strong>New laptop</strong><small>$700 / $1,000</small></div><div class="progress"><span style="width:70%"></span></div></div>
+   <div class="goal"><div class="goal-row"><strong>Vacation</strong><small>$500 / $2,000</small></div><div class="progress"><span style="width:25%"></span></div></div>
+   <div class="goal"><div class="goal-row"><strong>Emergency fund</strong><small>$500 / $1,500</small></div><div class="progress"><span style="width:33%"></span></div></div>
+   <div class="tip"><strong>✧ Cashly tip</strong>Try setting aside a little money each week. Small savings can grow into something big!</div>
+  </div>
+ </div>
+</section>
+
+<section id="transactions" class="page">
+ <h2 class="page-title">Transactions</h2><p class="page-sub">Keep track of money coming in and going out.</p>
+ <div class="card"><div class="card-heading"><h3>All transactions</h3><button class="btn" onclick="addTransaction()">+ Add new</button></div>
+ <table><thead><tr><th>DESCRIPTION</th><th>TYPE</th><th>CATEGORY</th><th style="text-align:right">AMOUNT</th></tr></thead><tbody id="all-transactions"></tbody></table></div>
+</section>
+
+<section id="budget" class="page">
+ <h2 class="page-title">Monthly budget</h2><p class="page-sub">Set your spending limit and keep your money on track.</p>
+ <div class="card"><h3>Set your monthly budget</h3><div class="form-row"><input id="budget-input" type="number" placeholder="Enter budget amount"><button class="btn" onclick="saveBudget()">Save budget</button></div><h2 id="budget-display">$2,000.00</h2><p id="budget-remaining" class="stat-note">Your remaining budget</p><div class="progress"><span id="budget-bar" style="width:37.5%"></span></div></div>
+</section>
+
+<section id="savings" class="page">
+ <h2 class="page-title">Savings goals</h2><p class="page-sub">Give your money something to work towards.</p>
+ <div class="card"><div class="card-heading"><h3>Your goals</h3><button class="btn" onclick="addGoal()">+ New goal</button></div><div id="goal-list"></div></div>
+</section>
+
+<section id="bills" class="page">
+ <h2 class="page-title">Bill reminders</h2><p class="page-sub">Keep upcoming payments organized.</p>
+ <div class="card"><div class="card-heading"><h3>Upcoming bills</h3><button class="btn" onclick="addBill()">+ Add bill</button></div><div id="bill-list"><div class="empty">No bills added yet. Add your first bill!</div></div></div>
+</section>
+
+<section id="reports" class="page">
+ <h2 class="page-title">Reports & charts</h2><p class="page-sub">Understand your financial habits.</p>
+ <div class="grid stats"><div class="card"><div class="stat-top">Total income</div><div class="stat-number" id="report-income">$0</div></div><div class="card"><div class="stat-top">Total expenses</div><div class="stat-number" id="report-expenses">$0</div></div></div>
+ <div class="card"><h3>Your money overview</h3><p class="stat-note">Your income and expenses will appear here as you add transactions.</p><div id="report-content"></div></div>
+</section>
+
+<section id="tips" class="page">
+ <h2 class="page-title">Financial tips</h2><p class="page-sub">Simple ideas to help you make better money decisions.</p>
+ <div class="grid stats">
+ <div class="card"><h3>50/30/20 rule</h3><p class="stat-note">A budgeting idea: 50% for needs, 30% for wants, and 20% for savings and debt repayment.</p></div>
+ <div class="card"><h3>Build an emergency fund</h3><p class="stat-note">Work towards saving enough to cover unexpected expenses.</p></div>
+ <div class="card"><h3>Track small purchases</h3><p class="stat-note">Little purchases can add up. Tracking them helps you understand your spending.</p></div>
+ <div class="card"><h3>Plan before shopping</h3><p class="stat-note">Make a shopping list and set a spending limit before you buy.</p></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2 class="page-title">Settings</h2><p class="page-sub">Manage your CASHLY preferences.</p>
+ <div class="card"><h3>Your profile</h3><div class="form-row"><input id="name-input" placeholder="Your name"><button class="btn" onclick="saveName()">Save name</button></div>
+ <h3>Appearance</h3><button class="btn light" onclick="toggleTheme()">Switch light / dark mode</button>
+ <div style="margin-top:25px"><h3>Your data</h3><button class="btn light" onclick="exportData()">Export transactions</button></div>
+ <p class="stat-note" style="margin-top:25px">This starter version stores information on this device only. Account sign-in and cloud syncing will be connected in a later step.</p></div>
+</section>
+</main>
+</div>
+
+<nav class="mobile-nav">
+ <button class="active" onclick="showPage('dashboard',this)"><span>◫</span>Home</button>
+ <button onclick="showPage('transactions',this)"><span>↔</span>Activity</button>
+ <button onclick="showPage('budget',this)"><span>▤</span>Budget</button>
+ <button onclick="showPage('savings',this)"><span>◎</span>Saving</button>
+ <button onclick="showPage('settings',this)"><span>⚙</span>Settings</button>
+</nav>
+
+<script>
+let transactions = JSON.parse(localStorage.getItem('cashly_transactions') || '[]');
+let bills = JSON.parse(localStorage.getItem('cashly_bills') || '[]');
+let goals = JSON.parse(localStorage.getItem('cashly_goals') || 'null') || [
+ {name:'New laptop',saved:700,target:1000},
+ {name:'Vacation',saved:500,target:2000},
+ {name:'Emergency fund',saved:500,target:1500}
+];
+let budget = Number(localStorage.getItem('cashly_budget') || 2000);
+
+function money(n) {
+ return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function save() {
+ localStorage.setItem('cashly_transactions',JSON.stringify(transactions));
+ localStorage.setItem('cashly_bills',JSON.stringify(bills));
+ localStorage.setItem('cashly_goals',JSON.stringify(goals));
+ localStorage.setItem('cashly_budget',budget);
+}
+function showPage(id,button) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav,.mobile-nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('[onclick*="showPage"]').forEach(b=>{
+  if(b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+ });
+ window.scrollTo(0,0);
+}
+function addTransaction() {
+ let description=prompt('What was the transaction?');
+ if(!description)return;
+ let amount=Number(prompt('Enter amount in dollars:'));
+ if(!amount || amount<0)return alert('Please enter a valid amount.');
+ let type=prompt('Type "income" or "expense":','expense');
+ if(!type)return;
+ type=type.toLowerCase();
+ if(!['income','expense'].includes(type))return alert('Choose income or expense.');
+ let category=prompt('Enter a category:','Other') || 'Other';
+ transactions.unshift({description,amount,type,category,date:new Date().toLocaleDateString()});
+ save();render();
+ alert('Transaction added!');
+}
+function render() {
+ let income=transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,5000);
+ let expenses=transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,750);
+ let balance=income-expenses;
+ document.getElementById('balance').textContent=money(balance);
+ document.getElementById('income').textContent=money(income);
+ document.getElementById('expenses').textContent=money(expenses);
+ document.getElementById('saved').textContent=money(goals.reduce((s,g)=>s+g.saved,0));
+ document.getElementById('donut-total').textContent=money(expenses);
+ document.getElementById('budget-display').textContent=money(budget);
+ document.getElementById('budget-remaining').textContent=money(budget-expenses)+' remaining';
+ document.getElementById('budget-bar').style.width=Math.min(100,expenses/budget*100)+'%';
+ document.getElementById('report-income').textContent=money(income);
+ document.getElementById('report-expenses').textContent=money(expenses);
+ let rows=transactions.map(t=>`<tr><td>${safe(t.description)}</td><td>${t.type}</td><td><span class="tag">${safe(t.category)}</span></td><td class="amount ${t.type==='income'?'green':''}">${t.type==='income'?'+':'-'}${money(t.amount)}</td></tr>`).join('');
+ document.getElementById('all-transactions').innerHTML=rows||'<tr><td colspan="4" class="empty">No transactions yet. Add one to get started!</td></tr>';
+ document.getElementById('recent').innerHTML=transactions.slice(0,5).map(t=>`<tr><td>${safe(t.description)}</td><td><span class="tag">${safe(t.category)}</span></td><td class="amount">${t.type==='income'?'+':'-'}${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No transactions yet</td></tr>';
+ document.getElementById('report-content').innerHTML=`<div class="goal"><div class="goal-row"><strong>Money remaining after expenses</strong><strong>${money(balance)}</strong></div><div class="progress"><span style="width:${income?Math.max(0,Math.min(100,balance/income*100)):0}%"></span></div></div>`;
+ renderGoals();renderBills();
+}
+function safe(s) {
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function saveBudget() {
+ let n=Number(document.getElementById('budget-input').value);
+ if(!n||n<0)return alert('Enter a valid budget.');
+ budget=n;save();render();alert('Budget saved!');
+}
+function addGoal() {
+ let name=prompt('What are you saving for?');if(!name)return;
+ let target=Number(prompt('How much do you need?'));
+ if(!target||target<0)return;
+ goals.push({name,saved:0,target});save();render();
+}
+function renderGoals() {
+ document.getElementById('goal-list').innerHTML=goals.map((g,i)=>`<div class="goal"><div class="goal-row"><strong>${safe(g.name)}</strong><small>${money(g.saved)} / ${money(g.target)}</small></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div><button class="btn light" style="margin-top:10px" onclick="contribute(${i})">+ Add savings</button></div>`).join('');
+}
+function contribute(i) {
+ let n=Number(prompt('How much are you adding?'));
+ if(!n||n<0)return;
+ goals[i].saved+=n;save();render();
+}
+function addBill() {
+ let name=prompt('Bill name?');if(!name)return;
+ let amount=Number(prompt('Bill amount?'));
+ if(!amount||amount<0)return;
+ let due=prompt('Due date (e.g. 25th of each month):')||'Date not set';
+ bills.push({name,amount,due,paid:false});save();render();
+}
+function renderBills() {
+ document.getElementById('bill-list').innerHTML=bills.map((b,i)=>`<div class="bill"><div><strong>${safe(b.name)}</strong><small>${safe(b.due)} · ${b.paid?'Paid':'Upcoming'}</small></div><div><strong>${money(b.amount)}</strong><button class="btn light" onclick="payBill(${i})">${b.paid?'Undo':'Mark paid'}</button></div></div>`).join('')||'<div class="empty">No bills added yet.</div>';
+}
+function payBill(i) {bills[i].paid=!bills[i].paid;save();render();}
+function saveName() {
+ let n=document.getElementById('name-input').value.trim();
+ if(!n)return;
+ localStorage.setItem('cashly_name',n);
+ document.getElementById('welcome').textContent='Welcome, '+n+' 👋';
+}
+function toggleTheme() {
+ let dark=document.body.dataset.theme!=='dark';
+ document.body.dataset.theme=dark?'dark':'light';
+ document.documentElement.style.setProperty('--bg',dark?'#17191c':'#f7f8fa');
+ document.documentElement.style.setProperty('--card',dark?'#24272b':'#fff');
+ document.documentElement.style.setProperty('--text',dark?'#fff':'#17191c');
+ document.documentElement.style.setProperty('--line',dark?'#393c40':'#eceef1');
+ document.documentElement.style.setProperty('--soft',dark?'#303338':'#f1f2f4');
+ document.querySelectorAll('.donut-hole').forEach(e=>e.style.background=dark?'#24272b':'white');
+}
+function exportData() {
+ let csv='Description,Type,Category,Amount,Date\n'+transactions.map(t=>[t.description,t.type,t.category,t.amount,t.date].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cashly-transactions.csv';a.click();URL.revokeObjectURL(a.href);
+}
+let savedName=localStorage.getItem('cashly_name');
+if(savedName)document.getElementById('welcome').textContent='Welcome, '+savedName+' 👋';
+render();
+</script>
+</body>
+</html>
